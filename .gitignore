@@ -1,0 +1,12 @@
+build/
+bin/
+.vs/
+*.obj
+*.res
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.user
+*.ini
+Focus Snap Base V1.7z
