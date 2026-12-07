@@ -1,3 +1,3 @@
 #pragma once
 
-#define IDI_FOCUSSNAP 101
+#define IDI_TIGLESNAP 101

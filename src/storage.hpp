@@ -1,7 +1,7 @@
 #pragma once
 #include <windows.h>
 
-namespace FocusSnap {
+namespace TigleSnap {
 
 // Writes the target screenshots directory into outDir (customDir if non-empty, else Desktop\Screenshots),
 // creating the directory if necessary.
@@ -16,4 +16,4 @@ bool GenerateScreenshotFilePath(wchar_t* outPath, size_t outPathCount,
 // Saves an HBITMAP as PNG or JPEG, initializing and shutting down GDI+ on demand.
 bool SaveBitmapToFile(HBITMAP hBitmap, const wchar_t* filePath, const wchar_t* format = L"png");
 
-} // namespace FocusSnap
+} // namespace TigleSnap

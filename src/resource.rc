@@ -1,4 +1,4 @@
 #include "resource.h"
 
-IDI_FOCUSSNAP ICON "focussnap.ico"
-1 24 "focussnap.manifest"
+IDI_TIGLESNAP ICON "tiglesnap.ico"
+1 24 "tiglesnap.manifest"

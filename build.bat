@@ -2,7 +2,7 @@
 setlocal enabledelayedexpansion
 
 echo =======================================
-echo Building FocusSnap (Optimized Release)
+echo Building TigleSnap (Optimized Release)
 echo =======================================
 
 where cl.exe >nul 2>nul
@@ -36,12 +36,12 @@ if %ERRORLEVEL% neq 0 (
 cl.exe /nologo /O1 /Oi /GS- /GR- /GL /Gy /W4 /permissive- /utf-8 /std:c++20 /DUNICODE /D_UNICODE ^
     src\main.cpp src\capture.cpp src\clipboard.cpp src\config.cpp src\region.cpp src\storage.cpp src\tray.cpp ^
     crt_stubs.obj bin\resource.res ^
-    /link /SUBSYSTEM:WINDOWS /NODEFAULTLIB /ENTRY:wWinMainCRTStartup /LTCG /OPT:REF /OPT:ICF /OUT:bin\FocusSnap.exe ^
+    /link /SUBSYSTEM:WINDOWS /NODEFAULTLIB /ENTRY:wWinMainCRTStartup /LTCG /OPT:REF /OPT:ICF /OUT:bin\TigleSnap.exe ^
     kernel32.lib user32.lib gdi32.lib dwmapi.lib shell32.lib ole32.lib advapi32.lib msimg32.lib
 
 if %ERRORLEVEL% equ 0 (
     echo.
-    echo [SUCCESS] Built bin\FocusSnap.exe successfully!
+    echo [SUCCESS] Built bin\TigleSnap.exe successfully!
     del *.obj 2>nul
     del bin\resource.res 2>nul
 ) else (

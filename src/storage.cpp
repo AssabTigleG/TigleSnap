@@ -6,7 +6,7 @@
 #pragma comment(lib, "shell32.lib")
 #pragma comment(lib, "ole32.lib")
 
-namespace FocusSnap {
+namespace TigleSnap {
 
 using FnGdiplusStartup = Gdiplus::Status(WINAPI*)(ULONG_PTR*, const Gdiplus::GdiplusStartupInput*, Gdiplus::GdiplusStartupOutput*);
 using FnGdiplusShutdown = void(WINAPI*)(ULONG_PTR);
@@ -163,4 +163,4 @@ bool SaveBitmapToFile(HBITMAP hBitmap, const wchar_t* filePath, const wchar_t* f
     return saved;
 }
 
-} // namespace FocusSnap
+} // namespace TigleSnap

@@ -1,7 +1,7 @@
 #pragma once
 #include <windows.h>
 
-namespace FocusSnap {
+namespace TigleSnap {
 
 constexpr UINT WM_TRAYICON = WM_APP + 1;
 constexpr UINT ID_TRAY_OPEN_FOLDER = 1001;
@@ -39,4 +39,4 @@ bool IsStartupEnabled();
 bool ToggleStartup();
 void EnsureDefaultStartup();
 
-} // namespace FocusSnap
+} // namespace TigleSnap

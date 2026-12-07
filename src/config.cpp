@@ -1,7 +1,7 @@
 #include "config.hpp"
 #include "strutil.hpp"
 
-namespace FocusSnap {
+namespace TigleSnap {
 
 static void TrimWhitespace(wchar_t* str) {
     if (!str) return;
@@ -92,7 +92,7 @@ static bool GetIniPath(wchar_t* outPath, size_t outCount) {
 
     wchar_t* lastSlash = StrFindLast(outPath, L'\\');
     if (!lastSlash) return false;
-    StrCopy(lastSlash + 1, outCount - static_cast<size_t>((lastSlash + 1) - outPath), L"FocusSnap.ini");
+    StrCopy(lastSlash + 1, outCount - static_cast<size_t>((lastSlash + 1) - outPath), L"TigleSnap.ini");
     return true;
 }
 
@@ -108,7 +108,7 @@ void LoadConfig(AppConfig* cfg) {
     }
 
     wchar_t hotkeyBuf[64] = {};
-    GetPrivateProfileStringW(L"FocusSnap", L"Hotkey", L"Alt+1", hotkeyBuf, _countof(hotkeyBuf), iniPath);
+    GetPrivateProfileStringW(L"TigleSnap", L"Hotkey", L"Alt+1", hotkeyBuf, _countof(hotkeyBuf), iniPath);
     UINT mods = 0;
     UINT vk = 0;
     if (ParseHotkeyString(hotkeyBuf, &mods, &vk)) {
@@ -118,7 +118,7 @@ void LoadConfig(AppConfig* cfg) {
     }
 
     wchar_t areaHotkeyBuf[64] = {};
-    GetPrivateProfileStringW(L"FocusSnap", L"AreaHotkey", L"Alt+2", areaHotkeyBuf, _countof(areaHotkeyBuf), iniPath);
+    GetPrivateProfileStringW(L"TigleSnap", L"AreaHotkey", L"Alt+2", areaHotkeyBuf, _countof(areaHotkeyBuf), iniPath);
     if (ParseHotkeyString(areaHotkeyBuf, &mods, &vk)) {
         cfg->areaHotkeyModifiers = mods;
         cfg->areaHotkeyVk = vk;
@@ -126,18 +126,18 @@ void LoadConfig(AppConfig* cfg) {
     }
 
     wchar_t repeatHotkeyBuf[64] = {};
-    GetPrivateProfileStringW(L"FocusSnap", L"RepeatHotkey", L"Alt+3", repeatHotkeyBuf, _countof(repeatHotkeyBuf), iniPath);
+    GetPrivateProfileStringW(L"TigleSnap", L"RepeatHotkey", L"Alt+3", repeatHotkeyBuf, _countof(repeatHotkeyBuf), iniPath);
     if (ParseHotkeyString(repeatHotkeyBuf, &mods, &vk)) {
         cfg->repeatHotkeyModifiers = mods;
         cfg->repeatHotkeyVk = vk;
         StrCopy(cfg->repeatHotkeyLabel, _countof(cfg->repeatHotkeyLabel), repeatHotkeyBuf);
     }
 
-    GetPrivateProfileStringW(L"FocusSnap", L"SaveFolder", L"", cfg->saveFolder, _countof(cfg->saveFolder), iniPath);
+    GetPrivateProfileStringW(L"TigleSnap", L"SaveFolder", L"", cfg->saveFolder, _countof(cfg->saveFolder), iniPath);
     TrimWhitespace(cfg->saveFolder);
 
     wchar_t fmtBuf[16] = {};
-    GetPrivateProfileStringW(L"FocusSnap", L"Format", L"png", fmtBuf, _countof(fmtBuf), iniPath);
+    GetPrivateProfileStringW(L"TigleSnap", L"Format", L"png", fmtBuf, _countof(fmtBuf), iniPath);
     TrimWhitespace(fmtBuf);
     if (StrEqI(fmtBuf, L"jpg") || StrEqI(fmtBuf, L"jpeg")) {
         StrCopy(cfg->imageFormat, _countof(cfg->imageFormat), L"jpg");
@@ -145,14 +145,14 @@ void LoadConfig(AppConfig* cfg) {
         StrCopy(cfg->imageFormat, _countof(cfg->imageFormat), L"png");
     }
 
-    cfg->playSound = (GetPrivateProfileIntW(L"FocusSnap", L"Sound", 1, iniPath) != 0);
-    cfg->prefixAppName = (GetPrivateProfileIntW(L"FocusSnap", L"PrefixAppName", 1, iniPath) != 0);
-    cfg->saveToFile = (GetPrivateProfileIntW(L"FocusSnap", L"SaveToFile", 1, iniPath) != 0);
-    cfg->clientOnly = (GetPrivateProfileIntW(L"FocusSnap", L"ClientOnly", 0, iniPath) != 0);
-    cfg->includeCursor = (GetPrivateProfileIntW(L"FocusSnap", L"IncludeCursor", 0, iniPath) != 0);
+    cfg->playSound = (GetPrivateProfileIntW(L"TigleSnap", L"Sound", 1, iniPath) != 0);
+    cfg->prefixAppName = (GetPrivateProfileIntW(L"TigleSnap", L"PrefixAppName", 1, iniPath) != 0);
+    cfg->saveToFile = (GetPrivateProfileIntW(L"TigleSnap", L"SaveToFile", 1, iniPath) != 0);
+    cfg->clientOnly = (GetPrivateProfileIntW(L"TigleSnap", L"ClientOnly", 0, iniPath) != 0);
+    cfg->includeCursor = (GetPrivateProfileIntW(L"TigleSnap", L"IncludeCursor", 0, iniPath) != 0);
 
     wchar_t fbBuf[16] = {};
-    GetPrivateProfileStringW(L"FocusSnap", L"VisualFeedback", L"flash", fbBuf, _countof(fbBuf), iniPath);
+    GetPrivateProfileStringW(L"TigleSnap", L"VisualFeedback", L"flash", fbBuf, _countof(fbBuf), iniPath);
     TrimWhitespace(fbBuf);
     if (StrEqI(fbBuf, L"balloon")) {
         cfg->visualFeedback = VisualFeedback::Balloon;
@@ -168,7 +168,7 @@ bool SaveConfigBool(const wchar_t* key, bool value) {
     wchar_t iniPath[MAX_PATH] = {};
     if (!GetIniPath(iniPath, MAX_PATH)) return false;
 
-    return WritePrivateProfileStringW(L"FocusSnap", key, value ? L"1" : L"0", iniPath) == TRUE;
+    return WritePrivateProfileStringW(L"TigleSnap", key, value ? L"1" : L"0", iniPath) == TRUE;
 }
 
-} // namespace FocusSnap
+} // namespace TigleSnap

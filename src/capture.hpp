@@ -1,7 +1,7 @@
 #pragma once
 #include <windows.h>
 
-namespace FocusSnap {
+namespace TigleSnap {
 
 struct CaptureResult {
     HBITMAP hBitmap = nullptr;
@@ -17,4 +17,4 @@ void OverlayMouseCursor(HDC hdcDest, const RECT& targetRect);
 // Captures the currently active foreground window using DWM extended frame bounds (or client area only).
 CaptureResult CaptureFocusedWindow(bool clientOnly = false, bool includeCursor = false);
 
-} // namespace FocusSnap
+} // namespace TigleSnap

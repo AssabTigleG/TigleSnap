@@ -1,6 +1,6 @@
 #include "clipboard.hpp"
 
-namespace FocusSnap {
+namespace TigleSnap {
 
 bool CopyBitmapToClipboard(HWND hwndOwner, HBITMAP hBitmap) {
     if (!hBitmap) {
@@ -41,4 +41,4 @@ bool CopyBitmapToClipboard(HWND hwndOwner, HBITMAP hBitmap) {
     return true;
 }
 
-} // namespace FocusSnap
+} // namespace TigleSnap

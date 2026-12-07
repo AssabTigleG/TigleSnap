@@ -1,6 +1,6 @@
 # Learnings
 
-Engineering conventions distilled from FocusSnap development and verification. Points are strictly chronological, single-sentence imperatives without categorical subheadings.
+Engineering conventions distilled from TigleSnap development and verification. Points are strictly chronological, single-sentence imperatives without categorical subheadings.
 
 ## 2026-12-06
 
@@ -12,7 +12,7 @@ Engineering conventions distilled from FocusSnap development and verification. P
 6. Skip `DWMWA_CLOAKED` and invisible windows during Z-order occlusion checks so hidden UWP or virtual-desktop windows do not falsely trigger `PrintWindow`.
 7. Retry `OpenClipboard` up to 3 times with `Sleep(10)` between attempts to avoid silent clipboard copy failures when clipboard managers hold a transient lock.
 8. Always call `PostMessageW(hwnd, WM_NULL, 0, 0)` immediately after `TrackPopupMenu` so the system tray popup menu dismisses reliably on outside clicks.
-9. Track first-run auto-start in `HKCU\Software\FocusSnap\StartupConfigured` (`REG_DWORD`) before writing `HKCU\Software\Microsoft\Windows\CurrentVersion\Run\FocusSnap` so user unchecks are respected on subsequent launches.
+9. Track first-run auto-start in `HKCU\Software\TigleSnap\StartupConfigured` (`REG_DWORD`) before writing `HKCU\Software\Microsoft\Windows\CurrentVersion\Run\TigleSnap` so user unchecks are respected on subsequent launches.
 
 ## 2026-12-07
 

@@ -1,4 +1,4 @@
-1. Never include C++ STL headers (`<string>`, `<vector>`, `<filesystem>`) or enable `/EHsc` or `/GR` in FocusSnap source files.
+1. Never include C++ STL headers (`<string>`, `<vector>`, `<filesystem>`) or enable `/EHsc` or `/GR` in TigleSnap source files.
 2. Never link against CRT libraries (`libcmt`, `msvcrt`) or `delayimp.lib` when `/NODEFAULTLIB` is configured.
 3. Never call `GdiplusStartup` at application startup; load and unload `gdiplus.dll` strictly inside `SaveBitmapToFile`.
 4. Never pass `std::wstring` across module boundaries; use fixed `wchar_t` buffers and `strutil.hpp` helpers.

@@ -1,7 +1,7 @@
 #pragma once
 #include <windows.h>
 
-namespace FocusSnap {
+namespace TigleSnap {
 
 enum class VisualFeedback {
     None,
@@ -36,4 +36,4 @@ void LoadConfig(AppConfig* cfg);
 // Persists a boolean setting under [FocusSnap] in FocusSnap.ini.
 bool SaveConfigBool(const wchar_t* key, bool value);
 
-} // namespace FocusSnap
+} // namespace TigleSnap

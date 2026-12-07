@@ -6,12 +6,12 @@
 #pragma comment(lib, "shell32.lib")
 #pragma comment(lib, "advapi32.lib")
 
-namespace FocusSnap {
+namespace TigleSnap {
 
 constexpr UINT TRAY_ICON_UID = 1;
 constexpr wchar_t RUN_KEY_PATH[] = L"Software\\Microsoft\\Windows\\CurrentVersion\\Run";
-constexpr wchar_t RUN_VALUE_NAME[] = L"FocusSnap";
-constexpr wchar_t APP_KEY_PATH[] = L"Software\\FocusSnap";
+constexpr wchar_t RUN_VALUE_NAME[] = L"TigleSnap";
+constexpr wchar_t APP_KEY_PATH[] = L"Software\\TigleSnap";
 constexpr wchar_t STARTUP_INIT_VALUE[] = L"StartupConfigured";
 
 static bool SetStartupEnabled(bool enable) {
@@ -90,11 +90,11 @@ void EnsureDefaultStartup() {
 static void FormatTrayTooltip(wchar_t* outTip, const wchar_t* hotkeyLabel, bool saveToDisk, bool paused) {
     const wchar_t* label = (hotkeyLabel && hotkeyLabel[0]) ? hotkeyLabel : L"Alt + 1";
     if (paused) {
-        wsprintfW(outTip, L"FocusSnap (%s | Paused)", label);
+        wsprintfW(outTip, L"TigleSnap (%s | Paused)", label);
     } else if (!saveToDisk) {
-        wsprintfW(outTip, L"FocusSnap (%s | Clipboard Only)", label);
+        wsprintfW(outTip, L"TigleSnap (%s | Clipboard Only)", label);
     } else {
-        wsprintfW(outTip, L"FocusSnap (%s)", label);
+        wsprintfW(outTip, L"TigleSnap (%s)", label);
     }
 }
 
@@ -107,7 +107,7 @@ bool AddTrayIcon(HWND hwnd, const wchar_t* hotkeyLabel, bool saveToDisk, bool pa
 
     HICON hCustomIcon = static_cast<HICON>(LoadImageW(
         GetModuleHandleW(nullptr),
-        MAKEINTRESOURCEW(IDI_FOCUSSNAP),
+        MAKEINTRESOURCEW(IDI_TIGLESNAP),
         IMAGE_ICON,
         GetSystemMetrics(SM_CXSMICON),
         GetSystemMetrics(SM_CYSMICON),
@@ -180,7 +180,7 @@ void ShowTrayMenu(HWND hwnd, const TrayMenuState& state) {
                 ID_TRAY_STARTUP, L"Start with Windows");
     AppendMenuW(hMenu, MF_SEPARATOR, 0, nullptr);
     AppendMenuW(hMenu, MF_STRING, ID_TRAY_RELOAD_CONFIG, L"Reload Config");
-    AppendMenuW(hMenu, MF_STRING, ID_TRAY_EXIT, L"Exit FocusSnap");
+    AppendMenuW(hMenu, MF_STRING, ID_TRAY_EXIT, L"Exit TigleSnap");
 
     TrackPopupMenu(hMenu, TPM_RIGHTBUTTON | TPM_BOTTOMALIGN, pt.x, pt.y, 0, hwnd, nullptr);
     PostMessageW(hwnd, WM_NULL, 0, 0);
@@ -203,4 +203,4 @@ void ShowTrayNotification(HWND hwnd, const wchar_t* title, const wchar_t* messag
     Shell_NotifyIconW(NIM_MODIFY, &nid);
 }
 
-} // namespace FocusSnap
+} // namespace TigleSnap

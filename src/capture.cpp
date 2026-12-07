@@ -6,7 +6,7 @@
 #pragma comment(lib, "gdi32.lib")
 #pragma comment(lib, "user32.lib")
 
-namespace FocusSnap {
+namespace TigleSnap {
 
 static bool IsValidFilenameChar(wchar_t c) {
     return (c >= L'a' && c <= L'z') || (c >= L'A' && c <= L'Z') ||
@@ -266,4 +266,4 @@ CaptureResult CaptureFocusedWindow(bool clientOnly, bool includeCursor) {
     return result;
 }
 
-} // namespace FocusSnap
+} // namespace TigleSnap

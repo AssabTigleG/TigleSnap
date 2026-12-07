@@ -5,7 +5,7 @@
 #pragma comment(lib, "user32.lib")
 #pragma comment(lib, "msimg32.lib")
 
-namespace FocusSnap {
+namespace TigleSnap {
 
 namespace {
 
@@ -218,7 +218,7 @@ CaptureResult CaptureSelectedRegion(bool includeCursor) {
     DeleteDC(hdcMem);
     ReleaseDC(nullptr, hdcScreen);
 
-    constexpr wchar_t OVERLAY_CLASS[] = L"FocusSnapRegionOverlayClass";
+    constexpr wchar_t OVERLAY_CLASS[] = L"TigleSnapRegionOverlayClass";
     HINSTANCE hInst = GetModuleHandleW(nullptr);
 
     WNDCLASSEXW wc = { sizeof(wc) };
@@ -334,4 +334,4 @@ CaptureResult CaptureRegionRect(const RECT& regionRect, bool includeCursor) {
     return result;
 }
 
-} // namespace FocusSnap
+} // namespace TigleSnap

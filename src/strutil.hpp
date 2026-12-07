@@ -1,7 +1,7 @@
 #pragma once
 #include <windows.h>
 
-namespace FocusSnap {
+namespace TigleSnap {
 
 inline size_t StrLen(const wchar_t* s) {
     if (!s) return 0;
@@ -80,4 +80,4 @@ inline int ParseInt(const wchar_t* s) {
     return val;
 }
 
-} // namespace FocusSnap
+} // namespace TigleSnap
